@@ -1,14 +1,17 @@
-import './index.css'
+// Write your code here
 import {Component} from 'react'
+
 import DestinationItem from '../DestinationItem'
 
-class DestinationSearch extends Component {
-  state = {searchInput: ''}
+import './index.css'
 
-  onChangeSearchInp = event => {
-    this.setState({
-      searchInput: event.target.value,
-    })
+class DestinationSearch extends Component {
+  state = {
+    searchInput: '',
+  }
+
+  onChangeSearchInput = event => {
+    this.setState({searchInput: event.target.value})
   }
 
   render() {
@@ -17,17 +20,18 @@ class DestinationSearch extends Component {
     const searchResults = destinationsList.filter(eachDestination =>
       eachDestination.name.toLowerCase().includes(searchInput.toLowerCase()),
     )
+
     return (
       <div className="app-container">
         <div className="destinations-search-container">
-          <h1>Destination Search</h1>
+          <h1 className="heading">Destination Search</h1>
           <div className="search-input-container">
             <input
               type="search"
               className="search-input"
               placeholder="Search"
               value={searchInput}
-              onChange={this.onChangeSearchInp}
+              onChange={this.onChangeSearchInput}
             />
             <img
               src="https://assets.ccbp.in/frontend/react-js/destinations-search-icon-img.png"
@@ -36,10 +40,10 @@ class DestinationSearch extends Component {
             />
           </div>
           <ul className="destinations-list">
-            {searchResults.map(searchItem => (
+            {searchResults.map(eachDestination => (
               <DestinationItem
-                destinationDestails={searchItem}
-                key={searchItem.id}
+                key={eachDestination.id}
+                destinationDetails={eachDestination}
               />
             ))}
           </ul>
